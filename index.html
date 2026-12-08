@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mimo Charm — Little Things, Big Charm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fffcf7;
+      --bg-blush: #fff3f7;
+      --pink-soft: #ffdbe8;
+      --pink-baby: #ffb7d1;
+      --pink-rose: #e9769d;
+      --pink-deep: #b84b72;
+      --yellow-pastel: #fff2ba;
+      --green-pastel: #dff5e4;
+      --blue-pastel: #dff0ff;
+      --text-main: #4c333d;
+      --text-muted: #8a6b77;
+      --white: #ffffff;
+      --border-soft: rgba(233, 118, 157, 0.18);
+      --shadow-soft: 0 12px 32px rgba(206, 128, 157, 0.13);
+      --shadow-hover: 0 20px 42px rgba(206, 128, 157, 0.22);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 214, 232, 0.45) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(255, 242, 186, 0.45) 0%, transparent 30%),
+        radial-gradient(circle at 80% 78%, rgba(223, 245, 228, 0.45) 0%, transparent 35%),
+        radial-gradient(circle at 10% 85%, rgba(255, 219, 232, 0.38) 0%, transparent 32%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Gingham Utility Pattern */
+    .gingham-soft {
+      background-color: #fff6f9;
+      background-image:
+        linear-gradient(90deg, rgba(255, 198, 220, 0.18) 50%, transparent 50%),
+        linear-gradient(rgba(255, 198, 220, 0.18) 50%, transparent 50%);
+      background-size: 26px 26px;
+    }
+
+    .gingham-mint {
+      background-color: #f7fcf8;
+      background-image:
+        linear-gradient(90deg, rgba(196, 234, 206, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(196, 234, 206, 0.22) 50%, transparent 50%);
+      background-size: 24px 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Announcement Ribbon */
+    .top-ribbon {
+      background: linear-gradient(90deg, #ffe3ee, #fff3c7, #ffe3ee);
+      color: var(--pink-deep);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 14px;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid rgba(233, 118, 157, 0.15);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 252, 247, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pink-deep);
+      line-height: 1;
+    }
+
+    .brand-logo-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.94rem;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--pink-rose);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-deep);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ffd4e5, #ffb9d3);
+      color: var(--pink-deep);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(233, 118, 157, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(233, 118, 157, 0.3);
+    }
+
+    .cart-count {
+      background: var(--white);
+      color: var(--pink-deep);
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-blush);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--pink-deep);
+    }
+
+    /* Mobile Nav Drawer */
+    .mobile-nav {
+      display: none;
+      background: rgba(255, 252, 247, 0.98);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 20px 20px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-nav a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+
+    .mobile-nav a:hover {
+      background: var(--bg-blush);
+      color: var(--pink-deep);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 46px 0 68px;
+      overflow: hidden;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 36px;
+      padding: 48px 46px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 36px;
+      overflow: hidden;
+    }
+
+    .hero-decor {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(233, 118, 157, 0.22);
+      color: var(--pink-deep);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(233, 118, 157, 0.08);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4.3rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+      line-height: 1.02;
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: linear-gradient(135deg, #f388ae, #de648f);
+      color: var(--white);
+      text-decoration: none;
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(222, 100, 143, 0.3);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(222, 100, 143, 0.38);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--pink-deep);
+      text-decoration: none;
+      border: 1.5px solid rgba(233, 118, 157, 0.3);
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      border-color: var(--pink-rose);
+      transform: translateY(-2px);
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hero-highlight-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Hero Product Stage */
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-showcase {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1 / 1.04;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #ffe9f2 68%, #ffd7e7 100%);
+      border-radius: 38px;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 22px 48px rgba(219, 128, 161, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .hero-showcase-svg {
+      width: 84%;
+      height: auto;
+      animation: floatSoft 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 16px 24px rgba(190, 108, 138, 0.22));
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .hero-float-badge {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(233, 118, 157, 0.22);
+      border-radius: 18px;
+      padding: 9px 14px;
+      box-shadow: 0 10px 24px rgba(184, 75, 114, 0.12);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hero-float-badge.top-left {
+      top: -12px;
+      left: -10px;
+      color: var(--pink-deep);
+    }
+
+    .hero-float-badge.bottom-right {
+      bottom: 14px;
+      right: -12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-float-price {
+      color: var(--pink-deep);
+      font-size: 0.9rem;
+    }
+
+    /* Section Headings */
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pink-rose);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--pink-deep);
+      border-color: var(--pink-baby);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ffd7e7, #ffbfd8);
+      color: var(--pink-deep);
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(233, 118, 157, 0.2);
+    }
+
+    /* Product Grid: 2 cols mobile, 4 cols desktop */
+    .collection-section {
+      padding: 24px 0 76px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 26px;
+      border: 1.5px solid rgba(255, 214, 232, 0.75);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-media {
+      position: relative;
+      padding: 18px 16px 14px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-media svg {
+      width: 86%;
+      height: 86%;
+      transition: transform 0.35s ease;
+      filter: drop-shadow(0 12px 18px rgba(155, 96, 118, 0.16));
+    }
+
+    .product-card:hover .product-media svg {
+      transform: scale(1.06) translateY(-3px);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-deep);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(233, 118, 157, 0.2);
+      z-index: 2;
+    }
+
+    .product-body {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+
+    .product-short-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .product-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 1px rgba(138, 107, 119, 0.22);
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(233, 118, 157, 0.22);
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--pink-deep);
+    }
+
+    .card-add-btn {
+      background: var(--bg-blush);
+      color: var(--pink-deep);
+      border: 1px solid rgba(233, 118, 157, 0.26);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .card-add-btn:hover {
+      background: var(--pink-rose);
+      color: var(--white);
+      border-color: var(--pink-rose);
+    }
+
+    /* Boutique Perks Strip */
+    .perks-section {
+      padding: 10px 0 72px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .perk-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid rgba(255, 214, 232, 0.7);
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(206, 128, 157, 0.08);
+    }
+
+    .perk-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: var(--bg-blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    .perk-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .perk-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 20px 0 80px;
+    }
+
+    .about-box {
+      border-radius: 34px;
+      padding: 46px 42px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid rgba(196, 234, 206, 0.6);
+      text-align: center;
+      position: relative;
+    }
+
+    .about-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--pink-deep);
+      margin-top: 12px;
+    }
+
+    .about-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.6rem);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 10px 0 84px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      background: var(--white);
+      border-radius: 32px;
+      padding: 38px;
+      border: 1.5px solid rgba(255, 214, 232, 0.75);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .contact-detail-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-blush);
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(233, 118, 157, 0.25);
+      background: var(--bg-cream);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--pink-rose);
+      background: var(--white);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 104px;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(180deg, #fff5f9 0%, #ffe6f0 100%);
+      border-top: 1px solid rgba(233, 118, 157, 0.2);
+      padding: 42px 0 28px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Product Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(76, 51, 61, 0.42);
+      backdrop-filter: blur(6px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      border-radius: 32px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 28px 64px rgba(76, 51, 61, 0.24);
+      border: 2px solid #ffe4ef;
+      animation: modalPop 0.25s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-visual {
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      position: relative;
+    }
+
+    .modal-visual svg {
+      width: 82%;
+      max-width: 280px;
+      height: auto;
+      filter: drop-shadow(0 16px 26px rgba(165, 98, 124, 0.2));
+    }
+
+    .modal-info {
+      padding: 36px 34px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pink-rose);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .modal-price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 14px;
+    }
+
+    .modal-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .variant-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .variant-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .variant-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid rgba(233, 118, 157, 0.25);
+      background: var(--bg-cream);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .variant-chip.active {
+      border-color: var(--pink-rose);
+      background: var(--bg-blush);
+      color: var(--pink-deep);
+      box-shadow: 0 4px 12px rgba(233, 118, 157, 0.16);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-blush);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      border: 1px solid rgba(233, 118, 157, 0.22);
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--white);
+      color: var(--pink-deep);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 32px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .modal-specs {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(233, 118, 157, 0.24);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Slide-over Cart Drawer */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(76, 51, 61, 0.38);
+      backdrop-filter: blur(4px);
+      z-index: 350;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .cart-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(76, 51, 61, 0.18);
+      animation: slideLeft 0.25s ease;
+    }
+
+    @keyframes slideLeft {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .cart-header {
+      padding: 22px 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--pink-deep);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+    }
+
+    .cart-item {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 12px;
+      border: 1px solid rgba(233, 118, 157, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-item-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      padding: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .cart-item-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .cart-item-variant {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 2px 0 6px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-item-price {
+      font-weight: 700;
+      color: var(--pink-deep);
+      font-size: 0.9rem;
+    }
+
+    .cart-mini-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-blush);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .cart-mini-qty button {
+      border: none;
+      background: transparent;
+      color: var(--pink-deep);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0 3px;
+    }
+
+    .cart-remove {
+      background: transparent;
+      border: none;
+      color: #c78fa4;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+    }
+
+    .cart-footer {
+      background: var(--white);
+      padding: 20px 24px 26px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .cart-subtotal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .cart-subtotal span:last-child {
+      color: var(--pink-deep);
+      font-size: 1.2rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(76, 51, 61, 0.94);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 450;
+      opacity: 0;
+      transition: all 0.28s ease;
+      box-shadow: 0 12px 28px rgba(76, 51, 61, 0.25);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 960px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 34px 24px;
+        text-align: center;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-cta-group,
+      .hero-highlights {
+        justify-content: center;
+      }
+
+      .perks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-box,
+      .contact-grid,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .product-title {
+        font-size: 1.1rem;
+      }
+
+      .product-body {
+        padding: 12px 12px 14px;
+      }
+
+      .product-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .card-add-btn {
+        text-align: center;
+      }
+
+      .about-box,
+      .contact-grid {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Filters & Gradients for Fluffy Plush Mirrors -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Realistic Fluffy Plush Fur Edge Filter -->
+      <filter id="fluffy-fur" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="12" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <filter id="soft-plush-shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#d28aa6" flood-opacity="0.22" />
+      </filter>
+
+      <!-- Reflective Pocket Mirror Glass Gradient -->
+      <linearGradient id="mirror-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="38%" stop-color="#eef7ff" />
+        <stop offset="68%" stop-color="#fff4fa" />
+        <stop offset="100%" stop-color="#e4f2ff" />
+      </linearGradient>
+
+      <!-- Champagne Rose-Gold Heart Clasp Gradient -->
+      <linearGradient id="clasp-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffe7c2" />
+        <stop offset="50%" stop-color="#f2be8d" />
+        <stop offset="100%" stop-color="#d8976c" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Announcement Bar -->
+  <div class="top-ribbon">
+    ✨ Handmade Fluffy Character Mirror Charms • Free Pastel Drawstring Pouch untuk setiap pembelian ✨
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo">
+        <!-- Cute Bow Emblem -->
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#FFE6F0" stroke="#FFB6D0" stroke-width="2"/>
+          <path d="M24 23C19 16 11 16 12 23C13 29 20 27 24 24Z" fill="#FF9FC2"/>
+          <path d="M24 23C29 16 37 16 36 23C35 29 28 27 24 24Z" fill="#FF9FC2"/>
+          <path d="M22 25L16 35L20 33L23 26Z" fill="#F27FA8"/>
+          <path d="M26 25L32 35L28 33L25 26Z" fill="#F27FA8"/>
+          <circle cx="24" cy="24" r="4" fill="#FFF7D6" stroke="#F27FA8" stroke-width="1.5"/>
+        </svg>
+        <div>
+          <span class="brand-logo-text">Mimo Charm</span>
+          <span class="brand-logo-sub">Kawaii Mirror Boutique</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Buka Keranjang">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-nav" id="mobileNav">
+      <ul>
+        <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+        <li><a href="#collection" onclick="closeMobileMenu()">Collection</a></li>
+        <li><a href="#about" onclick="closeMobileMenu()">About Us</a></li>
+        <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-card gingham-soft">
+        <!-- Decorative Sparkles & Flowers -->
+        <svg class="hero-decor" style="top:18px; left:24px;" width="42" height="42" viewBox="0 0 40 40" fill="none">
+          <path d="M20 4L22.5 14.5L33 17L22.5 19.5L20 30L17.5 19.5L7 17L17.5 14.5L20 4Z" fill="#FFF1B8" stroke="#F4C76B" stroke-width="1.2"/>
+        </svg>
+        <svg class="hero-decor" style="bottom:20px; left:44%;" width="36" height="36" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="12" r="5" fill="#FFD9E8"/>
+          <circle cx="27" cy="18" r="5" fill="#FFD9E8"/>
+          <circle cx="24" cy="26" r="5" fill="#FFD9E8"/>
+          <circle cx="16" cy="26" r="5" fill="#FFD9E8"/>
+          <circle cx="13" cy="18" r="5" fill="#FFD9E8"/>
+          <circle cx="20" cy="20" r="4" fill="#FFE885"/>
+        </svg>
+
+        <div class="hero-content">
+          <span class="hero-pill">🎀 Handmade Kawaii Bag Charm Mirrors</span>
+          <h1 class="hero-title">MIMO CHARM</h1>
+          <p class="hero-tagline">“Little Things, Big Charm”</p>
+          <p class="hero-subtitle">“Cute little mirrors to brighten your everyday.”</p>
+
+          <div class="hero-cta-group">
+            <a href="#collection" class="btn-primary">
+              <span>Explore Collection</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#about" class="btn-secondary">Our Story</a>
+          </div>
+
+          <div class="hero-highlights">
+            <span class="hero-highlight-item">🪞 Cermin Anti-Pecah</span>
+            <span class="hero-highlight-item">🧸 Bulu Ultra-Soft</span>
+            <span class="hero-highlight-item">💛 Gantungan Heart Clasp</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-showcase">
+            <span class="hero-float-badge top-left">✨ Signature Best Seller</span>
+            <div id="heroPinkBearHolder" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="hero-float-badge bottom-right">
+              <span>Pink Bear Mirror</span>
+              <span class="hero-float-price">Rp 89.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="collection" class="collection-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Curated Boutique Collection</span>
+        <h2 class="section-title">Fluffy Character Mirrors</h2>
+        <p class="section-desc">
+          Pilih teman cermin mungil favoritmu untuk digantung di tas, pouch makeup, atau kunci kesayanganmu.
+        </p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All Charms (8)</button>
+        <button class="filter-btn" data-filter="bear-bunny">Bear & Bunny</button>
+        <button class="filter-btn" data-filter="sweet-pastel">Sweet Pastel</button>
+        <button class="filter-btn" data-filter="animal-friends">Cute Animals</button>
+      </div>
+
+      <!-- 2 Columns Mobile, 4 Columns Desktop -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Boutique Perks -->
+  <section class="perks-section">
+    <div class="container">
+      <div class="perks-grid">
+        <div class="perk-card">
+          <div class="perk-icon">🧸</div>
+          <h4>Ultra-Fluffy Plush</h4>
+          <p>Dijahit tangan dengan bahan bulu premium yang lembut dan nyaman digenggam.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">🪞</div>
+          <h4>Clear Pocket Mirror</h4>
+          <p>Kaca jernih tanpa distorsi, pas untuk touch-up lip tint kapan pun.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">🎀</div>
+          <h4>Satin & Heart Clasp</h4>
+          <p>Dilengkapi gantungan hati rose-gold yang kokoh dan pita satin manis.</p>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">🎁</div>
+          <h4>Gift-Ready Packaging</h4>
+          <p>Setiap pesanan dikemas cantik dengan kartu ucapan & pouch pastel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="about-box gingham-mint">
+        <div class="about-visual">
+          <div id="aboutVisualHolder" style="max-width:220px; margin:0 auto;"></div>
+          <p class="about-quote">“Handmade with warmth & pastel sparkles.”</p>
+        </div>
+
+        <div class="about-content">
+          <span class="section-eyebrow">About Mimo Charm</span>
+          <h2>Sentuhan Boutique Korea & Jepang untuk Hari-Harimu</h2>
+          <p>
+            <strong>Mimo Charm</strong> lahir dari kecintaan kami pada aksesori kecil yang mampu menghadirkan senyum di tengah rutinitas sibuk. Terinspirasi dari toko pernak-pernik artisan di Seoul dan Tokyo, setiap cermin mini karakter dibuat dalam batch terbatas dengan detail bordir dan pita yang rapi.
+          </p>
+          <p>
+            Bukan sekadar cermin saku biasa—Mimo Charm dirancang sebagai <em>statement bag charm</em> yang mempercantik tote bag, ransel, hingga tas selempang favoritmu.
+          </p>
+
+          <ul class="about-list">
+            <li>🌸 Ukuran ringkas (± 8.5 cm), ringan dibawa ke mana saja</li>
+            <li>🌼 Lapisan belakang empuk agar aman di dalam tas</li>
+            <li>🍓 Cocok dijadikan hadiah ulang tahun atau self-reward manis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-eyebrow">Get in Touch</span>
+          <h3>Contact Mimo Boutique</h3>
+          <p>
+            Punya pertanyaan tentang stok karakter, custom gift box, atau pemesanan souvenir acara? Hubungi kami dengan senang hati!
+          </p>
+
+          <div class="contact-detail-list">
+            <div class="contact-detail-item">
+              <span>💌</span>
+              <span>hello@mimocharm.id</span>
+            </div>
+            <div class="contact-detail-item">
+              <span>📱</span>
+              <span>WhatsApp Boutique: +62 812-8899-4411</span>
+            </div>
+            <div class="contact-detail-item">
+              <span>🌷</span>
+              <span>Instagram & TikTok: @mimocharm.id</span>
+            </div>
+            <div class="contact-detail-item">
+              <span>🕒</span>
+              <span>Senin – Sabtu, 09.00 – 18.00 WIB</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="contactName">Nama Lengkap</label>
+            <input type="text" id="contactName" class="form-control" placeholder="Contoh: Hana Putri" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email atau WhatsApp</label>
+            <input type="text" id="contactEmail" class="form-control" placeholder="hana@email.com / 0812xxxx" required />
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Pesan</label>
+            <textarea id="contactMessage" class="form-control" placeholder="Tanyakan stok karakter atau permintaan bungkus kado..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Kirim Pesan Manis ✨</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">Mimo Charm</div>
+      <div class="footer-tagline">“Little Things, Big Charm”</div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 Mimo Charm Boutique. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Tutup">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-visual" id="modalVisual"></div>
+        <div class="modal-info">
+          <span class="modal-eyebrow" id="modalBadge">Handmade Character Mirror</span>
+          <h2 class="modal-title" id="modalTitle">Pink Bear Mirror</h2>
+          <div class="modal-price" id="modalPrice">Rp 89.000</div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <span class="variant-label">Pilih Varian Warna / Pita:</span>
+          <div class="variant-options" id="modalVariants"></div>
+
+          <div class="modal-actions">
+            <div class="qty-box">
+              <button type="button" class="qty-btn" id="modalQtyMinus">-</button>
+              <span class="qty-val" id="modalQtyVal">1</span>
+              <button type="button" class="qty-btn" id="modalQtyPlus">+</button>
+            </div>
+            <button type="button" class="btn-primary" id="modalAddToCartBtn" style="flex:1;">
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="modal-specs">
+            <span>• Diameter keseluruhan: ± 8.5 cm (kaca cermin ± 5 cm)</span>
+            <span>• Material: Ultra-soft faux fur + kaca akrilik jernih + heart clasp</span>
+            <span>• Sudah termasuk pastel drawstring pouch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop">
+    <aside class="cart-drawer" aria-label="Keranjang Belanja">
+      <div class="cart-header">
+        <h3>Your Charm Bag</h3>
+        <button class="modal-close" style="position:static;" id="closeCartBtn" aria-label="Tutup Keranjang">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">Rp 0</span>
+        </div>
+        <button type="button" class="btn-primary" id="checkoutBtn" style="width:100%;">
+          Checkout Pesanan ✨
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Format Rupiah
+    function formatRupiah(num) {
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    // Bespoke SVG Generator for Each of the 8 Fluffy Character Mirrors
+    function generateCharacterMirrorSVG(type, accentOverride) {
+      const bowFill = accentOverride || null;
+
+      // Common top heart carabiner clasp + shiny mirror glass center
+      const claspSVG = `
+        <g transform="translate(100, 22)">
+          <path d="M0,-12 C-6,-18 -15,-12 -11,-4 C-8,2 0,7 0,7 C0,7 8,2 11,-4 C15,-12 6,-18 0,-12 Z"
+                fill="none" stroke="url(#clasp-gold)" stroke-width="4.2" stroke-linejoin="round"/>
+          <circle cx="0" cy="10" r="3.5" fill="url(#clasp-gold)"/>
+        </g>
+      `;
+
+      const mirrorCenterSVG = (rimColor = "#FFE3EE") => `
+        <g>
+          <circle cx="100" cy="122" r="42" fill="${rimColor}" />
+          <circle cx="100" cy="122" r="38" fill="url(#mirror-glass)" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Mirror glass shine -->
+          <path d="M74 108 L96 86 L104 92 L80 116 Z" fill="rgba(255,255,255,0.72)"/>
+          <path d="M84 128 L118 94 L122 98 L88 132 Z" fill="rgba(255,255,255,0.45)"/>
+          <circle cx="122" cy="106" r="2.6" fill="#ffffff"/>
+          <circle cx="78" cy="138" r="2" fill="#ffffff"/>
+        </g>
+      `;
+
+      const bowSVG = (x, y, color, centerColor = "#FFF4C2", scale = 1, rot = 0) => `
+        <g transform="translate(${x}, ${y}) rotate(${rot}) scale(${scale})">
+          <path d="M0 0 C-10 -9 -20 -6 -17 3 C-14 10 -4 6 0 1 Z" fill="${color}" stroke="#ffffff" stroke-width="1"/>
+          <path d="M0 0 C10 -9 20 -6 17 3 C14 10 4 6 0 1 Z" fill="${color}" stroke="#ffffff" stroke-width="1"/>
+          <path d="M-2 3 L-10 15 L-3 12 L0 4 Z" fill="${color}"/>
+          <path d="M2 3 L10 15 L3 12 L0 4 Z" fill="${color}"/>
+          <circle cx="0" cy="1" r="4.2" fill="${centerColor}" stroke="#ffffff" stroke-width="1"/>
+        </g>
+      `;
+
+      switch (type) {
+        case "pink-bear": {
+          const ribbon = bowFill || "#F789B2";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <g filter="url(#fluffy-fur)">
+                  <!-- Bear Ears -->
+                  <circle cx="56" cy="60" r="23" fill="#FFB9D2"/>
+                  <circle cx="144" cy="60" r="23" fill="#FFB9D2"/>
+                  <!-- Main Fluffy Plush Frame -->
+                  <circle cx="100" cy="112" r="65" fill="#FFC4D9"/>
+                </g>
+                <!-- Inner Ears -->
+                <circle cx="57" cy="61" r="12" fill="#FFF3F7"/>
+                <circle cx="143" cy="61" r="12" fill="#FFF3F7"/>
+              </g>
+              <!-- Cute Kawaii Bear Face on Plush Crown -->
+              <circle cx="85" cy="67" r="3.4" fill="#5A3945"/>
+              <circle cx="84" cy="65.8" r="1.1" fill="#ffffff"/>
+              <circle cx="115" cy="67" r="3.4" fill="#5A3945"/>
+              <circle cx="114" cy="65.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="75" cy="73" rx="6" ry="3.5" fill="#FF92B7" opacity="0.65"/>
+              <ellipse cx="125" cy="73" rx="6" ry="3.5" fill="#FF92B7" opacity="0.65"/>
+              <ellipse cx="100" cy="72" rx="8.5" ry="6.5" fill="#FFF8FA"/>
+              <ellipse cx="100" cy="70.5" rx="3.2" ry="2.2" fill="#6D4554"/>
+              <path d="M96.5 74.5 Q100 77.5 103.5 74.5" fill="none" stroke="#6D4554" stroke-width="1.6" stroke-linecap="round"/>
+              ${mirrorCenterSVG("#FFE2ED")}
+              ${bowSVG(140, 158, ribbon, "#FFF4C4", 1.05, -14)}
+            </svg>
+          `;
+        }
+
+        case "honey-bee": {
+          const wingAccent = bowFill || "#FFFFFF";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <!-- White Translucent Fluffy Wings -->
+                <ellipse cx="36" cy="105" rx="22" ry="15" transform="rotate(-18 36 105)" fill="${wingAccent}" stroke="#FFE8A3" stroke-width="2"/>
+                <ellipse cx="164" cy="105" rx="22" ry="15" transform="rotate(18 164 105)" fill="${wingAccent}" stroke="#FFE8A3" stroke-width="2"/>
+                <!-- Bee Antennae -->
+                <path d="M84 52 Q76 34 68 38" fill="none" stroke="#6E4736" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="67" cy="39" r="5" fill="#6E4736"/>
+                <path d="M116 52 Q124 34 132 38" fill="none" stroke="#6E4736" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="133" cy="39" r="5" fill="#6E4736"/>
+                <!-- Fluffy Yellow Bee Plush -->
+                <g filter="url(#fluffy-fur)">
+                  <circle cx="100" cy="114" r="64" fill="#FFE074"/>
+                  <!-- Brown Honey Bee Stripes -->
+                  <path d="M40 100 Q54 96 62 104 L58 118 Q44 114 37 114 Z" fill="#744B3A"/>
+                  <path d="M160 100 Q146 96 138 104 L142 118 Q156 114 163 114 Z" fill="#744B3A"/>
+                  <path d="M44 130 Q58 128 66 136 L68 148 Q52 146 48 142 Z" fill="#744B3A"/>
+                  <path d="M156 130 Q142 128 134 136 L132 148 Q148 146 152 142 Z" fill="#744B3A"/>
+                </g>
+              </g>
+              <!-- Bee Kawaii Face -->
+              <circle cx="84" cy="68" r="3.4" fill="#4D3226"/>
+              <circle cx="83" cy="66.8" r="1.1" fill="#ffffff"/>
+              <circle cx="116" cy="68" r="3.4" fill="#4D3226"/>
+              <circle cx="115" cy="66.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="73" cy="74" rx="5.5" ry="3.2" fill="#FFA69E" opacity="0.72"/>
+              <ellipse cx="127" cy="74" rx="5.5" ry="3.2" fill="#FFA69E" opacity="0.72"/>
+              <path d="M94 72 Q100 78 106 72" fill="none" stroke="#4D3226" stroke-width="2" stroke-linecap="round"/>
+              ${mirrorCenterSVG("#FFF4C2")}
+              <!-- Tiny Daisy Accent -->
+              <g transform="translate(144, 155)">
+                <circle cx="0" cy="-6" r="4.5" fill="#ffffff"/>
+                <circle cx="6" cy="-1" r="4.5" fill="#ffffff"/>
+                <circle cx="4" cy="6" r="4.5" fill="#ffffff"/>
+                <circle cx="-4" cy="6" r="4.5" fill="#ffffff"/>
+                <circle cx="-6" cy="-1" r="4.5" fill="#ffffff"/>
+                <circle cx="0" cy="0" r="4" fill="#FFB84D"/>
+              </g>
+            </svg>
+          `;
+        }
+
+        case "baby-pig": {
+          const ribbon = bowFill || "#FF8FB6";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <!-- Curly Little Piggy Tail -->
+                <path d="M156 146 C168 142 172 156 162 158 C156 160 158 150 165 151 C172 152 176 160 170 166"
+                      fill="none" stroke="#FFA5C3" stroke-width="4" stroke-linecap="round"/>
+                <g filter="url(#fluffy-fur)">
+                  <!-- Floppy Triangle Piggy Ears -->
+                  <path d="M44 82 L40 42 L78 58 Z" fill="#FFB8D0"/>
+                  <path d="M156 82 L160 42 L122 58 Z" fill="#FFB8D0"/>
+                  <!-- Piggy Round Plush -->
+                  <circle cx="100" cy="114" r="64" fill="#FFC9DC"/>
+                </g>
+                <path d="M48 75 L46 51 L71 61 Z" fill="#FF98BA"/>
+                <path d="M152 75 L154 51 L129 61 Z" fill="#FF98BA"/>
+              </g>
+              <!-- Cute Piggy Eyes & Oval Snout -->
+              <circle cx="80" cy="68" r="3.4" fill="#5A3945"/>
+              <circle cx="79" cy="66.8" r="1.1" fill="#ffffff"/>
+              <circle cx="120" cy="68" r="3.4" fill="#5A3945"/>
+              <circle cx="119" cy="66.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="70" cy="74" rx="5.5" ry="3.2" fill="#FF85AC" opacity="0.6"/>
+              <ellipse cx="130" cy="74" rx="5.5" ry="3.2" fill="#FF85AC" opacity="0.6"/>
+              <ellipse cx="100" cy="71" rx="11" ry="7.5" fill="#FF96B9"/>
+              <circle cx="96" cy="71" r="2" fill="#8A3F5C"/>
+              <circle cx="104" cy="71" r="2" fill="#8A3F5C"/>
+              ${mirrorCenterSVG("#FFE8F0")}
+              ${bowSVG(60, 158, ribbon, "#FFF4C2", 0.95, 16)}
+            </svg>
+          `;
+        }
+
+        case "bunny": {
+          const ribbon = bowFill || "#F3A6BE";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <g filter="url(#fluffy-fur)">
+                  <!-- Long Cream Bunny Ears -->
+                  <ellipse cx="72" cy="52" rx="16" ry="38" transform="rotate(-10 72 52)" fill="#FFF3E0"/>
+                  <ellipse cx="128" cy="52" rx="16" ry="38" transform="rotate(10 128 52)" fill="#FFF3E0"/>
+                  <!-- Cream Plush Body -->
+                  <circle cx="100" cy="120" r="61" fill="#FFF4E4"/>
+                </g>
+                <!-- Soft Pink Inner Ears -->
+                <ellipse cx="72" cy="53" rx="8.5" ry="26" transform="rotate(-10 72 53)" fill="#FFD1DF"/>
+                <ellipse cx="128" cy="53" rx="8.5" ry="26" transform="rotate(10 128 53)" fill="#FFD1DF"/>
+              </g>
+              <!-- Bunny Face -->
+              <circle cx="85" cy="75" r="3.3" fill="#5D423A"/>
+              <circle cx="84" cy="73.8" r="1.1" fill="#ffffff"/>
+              <circle cx="115" cy="75" r="3.3" fill="#5D423A"/>
+              <circle cx="114" cy="73.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="74" cy="81" rx="5.5" ry="3.2" fill="#FFADC5" opacity="0.7"/>
+              <ellipse cx="126" cy="81" rx="5.5" ry="3.2" fill="#FFADC5" opacity="0.7"/>
+              <polygon points="97,77 103,77 100,81" fill="#F289AA"/>
+              <path d="M95 83 Q97.5 85 100 82 Q102.5 85 105 83" fill="none" stroke="#5D423A" stroke-width="1.5" stroke-linecap="round"/>
+              ${mirrorCenterSVG("#FFEAF1")}
+              ${bowSVG(132, 66, ribbon, "#FFFDF9", 0.9, 18)}
+            </svg>
+          `;
+        }
+
+        case "kitty": {
+          const accent = bowFill || "#FF8FB7";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <g filter="url(#fluffy-fur)">
+                  <!-- Pointed Kitty Ears -->
+                  <path d="M44 92 L48 44 L86 64 Z" fill="#FFFFFF"/>
+                  <path d="M156 92 L152 44 L114 64 Z" fill="#FFFFFF"/>
+                  <!-- Snow White Plush Frame -->
+                  <circle cx="100" cy="116" r="63" fill="#FFFFFF"/>
+                </g>
+                <!-- Pink Inner Kitty Ears -->
+                <path d="M51 82 L54 53 L78 65 Z" fill="#FFC3D8"/>
+                <path d="M149 82 L146 53 L122 65 Z" fill="#FFC3D8"/>
+              </g>
+              <!-- Kitty Face & Whiskers -->
+              <circle cx="83" cy="70" r="3.4" fill="#47333A"/>
+              <circle cx="82" cy="68.8" r="1.1" fill="#ffffff"/>
+              <circle cx="117" cy="70" r="3.4" fill="#47333A"/>
+              <circle cx="116" cy="68.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="72" cy="76" rx="5.5" ry="3.2" fill="#FFB2CC" opacity="0.72"/>
+              <ellipse cx="128" cy="76" rx="5.5" ry="3.2" fill="#FFB2CC" opacity="0.72"/>
+              <ellipse cx="100" cy="74" rx="3.4" ry="2.4" fill="${accent}"/>
+              <!-- Whiskers -->
+              <path d="M62 71 L71 73 M61 77 L71 77" stroke="#A88692" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M138 71 L129 73 M139 77 L129 77" stroke="#A88692" stroke-width="1.6" stroke-linecap="round"/>
+              ${mirrorCenterSVG("#FFE4EE")}
+              ${bowSVG(144, 62, accent, "#FFE89E", 0.98, 20)}
+            </svg>
+          `;
+        }
+
+        case "duckling": {
+          const accent = bowFill || "#FFA45B";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <g filter="url(#fluffy-fur)">
+                  <!-- Fluffy Tuft on Head -->
+                  <path d="M92 50 C88 34 100 32 102 46 C106 32 117 38 110 52 Z" fill="#FFF099"/>
+                  <!-- Side Mini Wings -->
+                  <ellipse cx="38" cy="118" rx="14" ry="20" transform="rotate(-12 38 118)" fill="#FFE97D"/>
+                  <ellipse cx="162" cy="118" rx="14" ry="20" transform="rotate(12 162 118)" fill="#FFE97D"/>
+                  <!-- Pastel Yellow Duckling Plush -->
+                  <circle cx="100" cy="114" r="64" fill="#FFF09B"/>
+                </g>
+              </g>
+              <!-- Duckling Eyes & Orange Bill -->
+              <circle cx="82" cy="68" r="3.4" fill="#4E3B2B"/>
+              <circle cx="81" cy="66.8" r="1.1" fill="#ffffff"/>
+              <circle cx="118" cy="68" r="3.4" fill="#4E3B2B"/>
+              <circle cx="117" cy="66.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="71" cy="74" rx="5.5" ry="3.2" fill="#FF9C8F" opacity="0.72"/>
+              <ellipse cx="129" cy="74" rx="5.5" ry="3.2" fill="#FF9C8F" opacity="0.72"/>
+              <ellipse cx="100" cy="74" rx="9.5" ry="5.5" fill="${accent}"/>
+              <path d="M92 74 Q100 77 108 74" fill="none" stroke="#D96B27" stroke-width="1.2"/>
+              ${mirrorCenterSVG("#FFF9D6")}
+              ${bowSVG(60, 158, "#8ED8B5", "#FFFDF9", 0.92, 16)}
+            </svg>
+          `;
+        }
+
+        case "strawberry-bear": {
+          const berryColor = bowFill || "#FF5E84";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <g filter="url(#fluffy-fur)">
+                  <!-- Bear Ears -->
+                  <circle cx="56" cy="60" r="23" fill="#FFAECA"/>
+                  <circle cx="144" cy="60" r="23" fill="#FFAECA"/>
+                  <!-- Strawberry Milk Pink Bear Plush -->
+                  <circle cx="100" cy="112" r="65" fill="#FFBDD4"/>
+                </g>
+                <circle cx="57" cy="61" r="12" fill="#FFE6EE"/>
+                <circle cx="143" cy="61" r="12" fill="#FFE6EE"/>
+              </g>
+              <!-- Bear Face -->
+              <circle cx="85" cy="68" r="3.4" fill="#5A3945"/>
+              <circle cx="84" cy="66.8" r="1.1" fill="#ffffff"/>
+              <circle cx="115" cy="68" r="3.4" fill="#5A3945"/>
+              <circle cx="114" cy="66.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="75" cy="74" rx="5.5" ry="3.2" fill="#FF7CA6" opacity="0.65"/>
+              <ellipse cx="125" cy="74" rx="5.5" ry="3.2" fill="#FF7CA6" opacity="0.65"/>
+              <ellipse cx="100" cy="73" rx="8" ry="6" fill="#FFF7FA"/>
+              <ellipse cx="100" cy="71.5" rx="3" ry="2.2" fill="#6D4554"/>
+              ${mirrorCenterSVG("#FFE3EC")}
+              <!-- Cute Strawberry Charm & Pastel Green Leaves -->
+              <g transform="translate(142, 154) rotate(-12)">
+                <path d="M0 14 C-11 8 -13 -6 -4 -9 C0 -10 0 -7 0 -7 C0 -7 0 -10 4 -9 C13 -6 11 8 0 14 Z" fill="${berryColor}" stroke="#ffffff" stroke-width="1.5"/>
+                <path d="M-8 -8 Q0 -14 8 -8 L3 -4 L0 -7 L-3 -4 Z" fill="#82D499"/>
+                <circle cx="-4" cy="-1" r="1" fill="#FFE6EE"/>
+                <circle cx="4" cy="0" r="1" fill="#FFE6EE"/>
+                <circle cx="0" cy="5" r="1" fill="#FFE6EE"/>
+              </g>
+              ${bowSVG(58, 156, "#95DEB0", "#FFFDF9", 0.9, 15)}
+            </svg>
+          `;
+        }
+
+        case "cloud-bunny": {
+          const blueAccent = bowFill || "#95CEFF";
+          return `
+            <svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+              ${claspSVG}
+              <g filter="url(#soft-plush-shadow)">
+                <g filter="url(#fluffy-fur)">
+                  <!-- Tall White Bunny Ears -->
+                  <ellipse cx="74" cy="50" rx="15" ry="36" transform="rotate(-12 74 50)" fill="#FFFFFF"/>
+                  <ellipse cx="126" cy="50" rx="15" ry="36" transform="rotate(12 126 50)" fill="#FFFFFF"/>
+                  <!-- Cloud-Scalloped Extra Fluffy Frame -->
+                  <circle cx="100" cy="118" r="59" fill="#FFFFFF"/>
+                  <circle cx="52" cy="100" r="22" fill="#FFFFFF"/>
+                  <circle cx="148" cy="100" r="22" fill="#FFFFFF"/>
+                  <circle cx="54" cy="138" r="22" fill="#FFFFFF"/>
+                  <circle cx="146" cy="138" r="22" fill="#FFFFFF"/>
+                  <circle cx="100" cy="164" r="22" fill="#FFFFFF"/>
+                </g>
+                <!-- Pastel Blue Inner Ears -->
+                <ellipse cx="74" cy="51" rx="7.5" ry="24" transform="rotate(-12 74 51)" fill="#CAE7FF"/>
+                <ellipse cx="126" cy="51" rx="7.5" ry="24" transform="rotate(12 126 51)" fill="#CAE7FF"/>
+              </g>
+              <!-- Dreamy Bunny Face -->
+              <circle cx="85" cy="76" r="3.3" fill="#465A70"/>
+              <circle cx="84" cy="74.8" r="1.1" fill="#ffffff"/>
+              <circle cx="115" cy="76" r="3.3" fill="#465A70"/>
+              <circle cx="114" cy="74.8" r="1.1" fill="#ffffff"/>
+              <ellipse cx="74" cy="82" rx="5.5" ry="3.2" fill="#FFB9D2" opacity="0.7"/>
+              <ellipse cx="126" cy="82" rx="5.5" ry="3.2" fill="#FFB9D2" opacity="0.7"/>
+              <polygon points="97,78 103,78 100,82" fill="${blueAccent}"/>
+              ${mirrorCenterSVG("#E6F4FF")}
+              ${bowSVG(142, 158, blueAccent, "#FFF3B0", 0.98, -14)}
+              <!-- Tiny Golden Star -->
+              <path d="M56 146 L58.5 152 L65 152.5 L60 156.5 L61.5 163 L56 159.5 L50.5 163 L52 156.5 L47 152.5 L53.5 152 Z" fill="#FFE680" stroke="#ffffff" stroke-width="1"/>
+            </svg>
+          `;
+        }
+      }
+    }
+
+    // Complete 8 Catalog Products
+    const products = [
+      {
+        id: "pink-bear",
+        name: "Pink Bear Mirror",
+        category: "bear-bunny",
+        badge: "Best Seller",
+        price: 89000,
+        bgGradient: "linear-gradient(135deg, #fff0f5, #ffe0ec)",
+        shortDesc: "Cermin mini berbulu pink pastel lembut dengan telinga beruang bulat yang manis.",
+        fullDesc: "Cermin saku karakter beruang berbulu baby pink yang super halus, dilengkapi aksen pita satin manis dan gantungan hati rose-gold yang cocok untuk tas harianmu.",
+        variants: [
+          { label: "Rose Ribbon", color: "#F789B2" },
+          { label: "Cream Vanilla", color: "#F7D9B4" },
+          { label: "Lavender Bow", color: "#C8A8EA" }
+        ]
+      },
+      {
+        id: "honey-bee",
+        name: "Honey Bee Mirror",
+        category: "animal-friends",
+        badge: "Cute Pick",
+        price: 85000,
+        bgGradient: "linear-gradient(135deg, #fffbe8, #fff1c2)",
+        shortDesc: "Lebah kuning pastel dengan garis cokelat hangat, antena gemas, dan sayap putih.",
+        fullDesc: "Terinspirasi dari lebah madu ceria dengan bulu kuning mentega, garis cokelat cokelat kakao, sayap putih empuk, serta hiasan bunga daisy mungil di sudut bawah.",
+        variants: [
+          { label: "Pure White Wings", color: "#FFFFFF" },
+          { label: "Honey Cream", color: "#FFF3D1" },
+          { label: "Mint Pastel", color: "#DFF6E5" }
+        ]
+      },
+      {
+        id: "baby-pig",
+        name: "Baby Pig Mirror",
+        category: "animal-friends",
+        badge: "Sweet Favorite",
+        price: 85000,
+        bgGradient: "linear-gradient(135deg, #fff3f6, #ffe3eb)",
+        shortDesc: "Babi mungil berwarna baby pink dengan hidung imut dan ekor keriting menggemaskan.",
+        fullDesc: "Cermin karakter baby pig berwarna blush pink lembut dengan telinga segitiga yang menggemaskan, lengkap dengan detail ekor keriting kecil dan pita pastel.",
+        variants: [
+          { label: "Bubblegum Pink", color: "#FF8FB6" },
+          { label: "Peach Sorbet", color: "#FFB59E" },
+          { label: "Butter Yellow", color: "#FFE28A" }
+        ]
+      },
+      {
+        id: "bunny",
+        name: "Bunny Mirror",
+        category: "bear-bunny",
+        badge: "Boutique Classic",
+        price: 92000,
+        bgGradient: "linear-gradient(135deg, #fffaf2, #ffeedb)",
+        shortDesc: "Kelinci cream hangat dengan telinga panjang berbulu halus dan dalaman blush pink.",
+        fullDesc: "Cermin mini karakter kelinci bernuansa cream susu yang elegan. Telinga panjangnya empuk dan lembut, berpadu manis dengan pita pastel di pangkal telinga.",
+        variants: [
+          { label: "Blush Pink", color: "#F3A6BE" },
+          { label: "Mocha Ribbon", color: "#C99E8A" },
+          { label: "Buttercream", color: "#F6D98D" }
+        ]
+      },
+      {
+        id: "kitty",
+        name: "Kitty Mirror",
+        category: "sweet-pastel",
+        badge: "Kawaii Icon",
+        price: 89000,
+        bgGradient: "linear-gradient(135deg, #fff5f9, #ffe4ef)",
+        shortDesc: "Kucing putih bersih dengan telinga runcing, kumis imut, dan aksen pita pink.",
+        fullDesc: "Tampil feminin dan klasik ala boutique Jepang dengan cermin kucing putih selembut kapas, dilengkapi kumis bordir halus dan pita pink ikonik di telinga kanan.",
+        variants: [
+          { label: "Sakura Pink", color: "#FF8FB7" },
+          { label: "Berry Red", color: "#F0607D" },
+          { label: "Sky Blue", color: "#8EC9FF" }
+        ]
+      },
+      {
+        id: "duckling",
+        name: "Duckling Mirror",
+        category: "animal-friends",
+        badge: "Fresh Pastel",
+        price: 85000,
+        bgGradient: "linear-gradient(135deg, #f8fff7, #fff5c8)",
+        shortDesc: "Bebek kuning pastel cerah dengan paruh mungil oranye dan sayap kecil di samping.",
+        fullDesc: "Cermin mini bebek mungil berwarna kuning lembut yang langsung mencerahkan mood, hadir dengan jambul bulu kecil di atas kepala dan paruh oranye peach.",
+        variants: [
+          { label: "Tangerine Bill", color: "#FFA45B" },
+          { label: "Apricot Pastel", color: "#FFB88C" }
+        ]
+      },
+      {
+        id: "strawberry-bear",
+        name: "Strawberry Bear Mirror",
+        category: "sweet-pastel",
+        badge: "Limited Sweet",
+        price: 95000,
+        bgGradient: "linear-gradient(135deg, #fff1f5, #ffdce7)",
+        shortDesc: "Bear pink strawberry milk dengan charm buah stroberi dan daun hijau pastel.",
+        fullDesc: "Edisi spesial Strawberry Milk! Beruang pink berbulu lembut dengan hiasan charm stroberi bordir berdaun hijau mint yang memberikan sentuhan manis nan segar.",
+        variants: [
+          { label: "Strawberry Pink", color: "#FF5E84" },
+          { label: "Milky Berry", color: "#FF82A3" }
+        ]
+      },
+      {
+        id: "cloud-bunny",
+        name: "Cloud Bunny Mirror",
+        category: "sweet-pastel",
+        badge: "Dreamy Edition",
+        price: 95000,
+        bgGradient: "linear-gradient(135deg, #f4faff, #e3f2ff)",
+        shortDesc: "Kelinci putih fluffy berbingkai awan dengan aksen biru pastel dan bintang kecil.",
+        fullDesc: "Bingkai bulu berbentuk awan putih empuk dipadukan dengan telinga kelinci biru pastel dan charm bintang keemasan—terasa ringan dan dreamy seperti langit pagi.",
+        variants: [
+          { label: "Baby Blue", color: "#95CEFF" },
+          { label: "Periwinkle", color: "#A9B5FF" },
+          { label: "Cotton Pink", color: "#FFACC9" }
+        ]
+      }
+    ];
+
+    // State
+    let activeFilter = "all";
+    let currentModalProduct = null;
+    let selectedVariantIdx = 0;
+    let modalQty = 1;
+    let cart = [];
+
+    // DOM Elements
+    const productGrid = document.getElementById("productGrid");
+    const heroPinkBearHolder = document.getElementById("heroPinkBearHolder");
+    const aboutVisualHolder = document.getElementById("aboutVisualHolder");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productModal = document.getElementById("productModal");
+    const modalVisual = document.getElementById("modalVisual");
+    const modalBadge = document.getElementById("modalBadge");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalVariants = document.getElementById("modalVariants");
+    const modalQtyVal = document.getElementById("modalQtyVal");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartSubtotalEl = document.getElementById("cartSubtotal");
+    const toastEl = document.getElementById("toast");
+
+    // Populate Hero & About visuals
+    heroPinkBearHolder.innerHTML = generateCharacterMirrorSVG("pink-bear");
+    aboutVisualHolder.innerHTML = generateCharacterMirrorSVG("strawberry-bear");
+
+    // Render Product Grid
+    function renderProducts(filter = "all") {
+      const filtered = filter === "all"
+        ? products
+        : products.filter(p => p.category === filter);
+
+      productGrid.innerHTML = filtered.map(product => {
+        const swatchesHTML = product.variants
+          .map(v => `<span class="swatch-dot" style="background:${v.color};" title="${v.label}"></span>`)
+          .join("");
+
+        return `
+          <article class="product-card" onclick="openProductModal('${product.id}')">
+            <div class="product-media" style="background:${product.bgGradient};">
+              <span class="product-badge">${product.badge}</span>
+              ${generateCharacterMirrorSVG(product.id)}
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${product.name}</h3>
+              <p class="product-short-desc">${product.shortDesc}</p>
+              <div class="product-swatches">${swatchesHTML}</div>
+              <div class="product-footer">
+                <span class="product-price">${formatRupiah(product.price)}</span>
+                <button type="button" class="card-add-btn" onclick="event.stopPropagation(); quickAddToCart('${product.id}')">
+                  + Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Filter Buttons
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProducts(activeFilter);
+      });
+    });
+
+    // Open Product Detail Modal
+    window.openProductModal = function(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      currentModalProduct = product;
+      selectedVariantIdx = 0;
+      modalQty = 1;
+
+      modalBadge.textContent = `${product.badge} • Handmade Charm`;
+      modalTitle.textContent = product.name;
+      modalPrice.textContent = formatRupiah(product.price);
+      modalDesc.textContent = product.fullDesc;
+      modalQtyVal.textContent = modalQty;
+      modalVisual.style.background = product.bgGradient;
+
+      renderModalVariants();
+      updateModalVisual();
+
+      productModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    function renderModalVariants() {
+      modalVariants.innerHTML = currentModalProduct.variants.map((v, idx) => `
+        <button type="button" class="variant-chip ${idx === selectedVariantIdx ? "active" : ""}" onclick="selectVariant(${idx})">
+          <span class="swatch-dot" style="background:${v.color};"></span>
+          <span>${v.label}</span>
+        </button>
+      `).join("");
+    }
+
+    window.selectVariant = function(idx) {
+      selectedVariantIdx = idx;
+      renderModalVariants();
+      updateModalVisual();
+    };
+
+    function updateModalVisual() {
+      const chosenVariant = currentModalProduct.variants[selectedVariantIdx];
+      modalVisual.innerHTML = generateCharacterMirrorSVG(currentModalProduct.id, chosenVariant.color);
+    }
+
+    document.getElementById("modalQtyMinus").addEventListener("click", () => {
+      if (modalQty > 1) {
+        modalQty--;
+        modalQtyVal.textContent = modalQty;
+      }
+    });
+
+    document.getElementById("modalQtyPlus").addEventListener("click", () => {
+      modalQty++;
+      modalQtyVal.textContent = modalQty;
+    });
+
+    document.getElementById("modalAddToCartBtn").addEventListener("click", () => {
+      if (!currentModalProduct) return;
+      const chosenVariant = currentModalProduct.variants[selectedVariantIdx];
+      addToCart(currentModalProduct.id, chosenVariant, modalQty);
+      closeModal();
+    });
+
+    function closeModal() {
+      productModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    productModal.addEventListener("click", (e) => {
+      if (e.target === productModal) closeModal();
+    });
+
+    // Cart Logic
+    window.quickAddToCart = function(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      addToCart(product.id, product.variants[0], 1);
+    };
+
+    function addToCart(productId, variant, qty) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.productId === productId && item.variantLabel === variant.label);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          productId,
+          name: product.name,
+          price: product.price,
+          bgGradient: product.bgGradient,
+          variantLabel: variant.label,
+          variantColor: variant.color,
+          qty
+        });
+      }
+
+      renderCart();
+      showToast(`✨ ${product.name} (${variant.label}) ditambahkan ke Cart!`);
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountEl.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `
+          <div class="cart-empty">
+            <div style="font-size:2.4rem; margin-bottom:10px;">🪞🎀</div>
+            <p style="font-weight:700; color:var(--text-main); margin-bottom:4px;">Keranjangmu masih kosong</p>
+            <p style="font-size:0.86rem;">Yuk pilih karakter fluffy mirror favoritmu dari koleksi kami!</p>
+          </div>
+        `;
+        cartSubtotalEl.textContent = "Rp 0";
+        return;
+      }
+
+      let subtotal = 0;
+      cartItemsEl.innerHTML = cart.map((item, index) => {
+        subtotal += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-thumb" style="background:${item.bgGradient};">
+              ${generateCharacterMirrorSVG(item.productId, item.variantColor)}
+            </div>
+            <div class="cart-item-meta">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-variant">Varian: ${item.variantLabel}</div>
+              <div class="cart-item-bottom">
+                <span class="cart-item-price">${formatRupiah(item.price * item.qty)}</span>
+                <div class="cart-mini-qty">
+                  <button type="button" onclick="updateCartQty(${index}, -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" onclick="updateCartQty(${index}, 1)">+</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="cart-remove" onclick="removeCartItem(${index})" title="Hapus">&times;</button>
+          </div>
+        `;
+      }).join("");
+
+      cartSubtotalEl.textContent = formatRupiah(subtotal);
+    }
+
+    window.updateCartQty = function(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    window.removeCartItem = function(index) {
+      cart.splice(index, 1);
+      renderCart();
+    };
+
+    // Cart Drawer Controls
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      cartBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeCart() {
+      cartBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) closeCart();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        showToast("Tambahkan produk dulu sebelum checkout ya 🌸");
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      showToast(`🎀 Terima kasih! Pesanan senilai ${formatRupiah(total)} siap diproses.`);
+      cart = [];
+      renderCart();
+      closeCart();
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileNav.classList.toggle("open");
+    });
+
+    window.closeMobileMenu = function() {
+      mobileNav.classList.remove("open");
+    };
+
+    // Contact Form Submit
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      showToast(`💌 Terima kasih ${name || "Kak"}, pesanmu sudah diterima tim Mimo Charm!`);
+      e.target.reset();
+    });
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2800);
+    }
+
+    // Init
+    renderProducts("all");
+    renderCart();
+  </script>
+</body>
+</html>
